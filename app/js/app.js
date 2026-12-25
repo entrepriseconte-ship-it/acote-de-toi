@@ -315,7 +315,7 @@
     const g = `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}`, a = `https://maps.apple.com/?daddr=${l.lat},${l.lon}&q=${encodeURIComponent(nomDe(l))}`;
     return `<div class="fiche">${photo(l, 'grande')}<button class="rond flot" data-act="retour" aria-label="${esc(t('back'))}">${svg('back')}</button>
       <button class="coeur grand${fav ? ' on' : ''}" data-act="fav" data-val="${l.id}" aria-label="${esc(t(fav ? 'fav_del' : 'fav_add'))}">${svg('fav')}</button>
-      ${l.photo ? `<p class="credit"><a href="${esc(l.photo.page)}" target="_blank" rel="noopener">${esc(t('photo_by', { a: auteurOk(l.photo.auteur), l: l.photo.licence }))}</a></p>` : v.photo ? `<p class="credit">${esc(t('city_view'))} (${esc(v.nom)}) · <a href="${esc(v.photo.page)}" target="_blank" rel="noopener">${esc(t('photo_by', { a: auteurOk(v.photo.auteur), l: v.photo.licence }))}</a></p>` : `<p class="credit">${esc(t('no_photo'))}</p>`}
+      ${l.photo ? `<p class="credit"><a href="${esc(l.photo.page)}" target="_blank" rel="noopener">${l.photo.proche ? `📍 ${l.photo.proche} m · ` : ''}${esc(t('photo_by', { a: auteurOk(l.photo.auteur), l: l.photo.licence }))}</a></p>` : v.photo ? `<p class="credit">${esc(t('city_view'))} (${esc(v.nom)}) · <a href="${esc(v.photo.page)}" target="_blank" rel="noopener">${esc(t('photo_by', { a: auteurOk(v.photo.auteur), l: v.photo.licence }))}</a></p>` : `<p class="credit">${esc(t('no_photo'))}</p>`}
       <section class="bloc">${etat[l.id] ? `<p class="avis">${esc(t('unavailable'))}</p>` : ''}
       <div class="pills"><span class="pill">${esc(t('c_' + l.cat))}</span>${badge(st)}</div>
       <h1 class="titre">${esc(nomDe(l))}</h1><p class="lieu-ville">${esc(v.nom)} · ${esc(v.dept)} · ${esc(v.region)}</p>
