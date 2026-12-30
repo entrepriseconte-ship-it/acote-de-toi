@@ -255,3 +255,5 @@ h2.sous { font-size: 1rem; margin: 1.2em 0 .4em; } ul.credits { padding-inline-s
 .onglets { bottom: var(--pub-h, 0px); }
 .ecran { padding-bottom: calc(84px + var(--pub-h, 0px) + env(safe-area-inset-bottom)); }
 .toast { bottom: calc(96px + var(--pub-h, 0px) + env(safe-area-inset-bottom)); }
+/* puces larges : retour a la ligne */
+.chips:not(.defile):not(.fam) .chip { flex: 0 1 auto; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
